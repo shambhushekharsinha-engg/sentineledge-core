@@ -18,7 +18,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.10"
-          cache: "pip"
 
       - name: Install system dependencies
         run: |
@@ -40,19 +39,16 @@ jobs:
           flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics \
             --exclude=.git,__pycache__,venv,.venv || true
 
-      - name: Smoke test - safe imports
+      - name: Smoke tests (graceful)
         run: |
-          python -c "import simulation.env; print('simulation.env OK')" 2>/dev/null \
-            || echo "simulation.env import skipped (optional heavy dep)"
-          python -c "import scripts.metrics; print('scripts.metrics OK')" 2>/dev/null \
-            || echo "scripts.metrics import skipped"
-          python -c "import simulation.reward; print('simulation.reward OK')" 2>/dev/null \
-            || echo "simulation.reward import skipped"
+          python -c "import simulation.env; print('simulation.env OK')" 2>/dev/null || echo "skipped"
+          python -c "import scripts.metrics; print('metrics OK')" 2>/dev/null || echo "skipped"
+          python -c "import simulation.reward; print('reward OK')" 2>/dev/null || echo "skipped"
 
-      - name: Run tests (if present)
+      - name: Run tests
         run: |
           if [ -d tests ] && [ -n "$(find tests -name 'test_*.py' 2>/dev/null)" ]; then
-            python -m pytest tests/ -v --tb=short --ignore=tests/heavy || true
+            python -m pytest tests/ -v --tb=short --continue-on-collection-errors || true
           else
-            echo "No test files found — skipping pytest"
+            echo "No test files found — skipping"
           fi

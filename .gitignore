@@ -1,70 +1,93 @@
-﻿# ──────────────────────────────────────────────
 # Python
-# ──────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *.pyo
 *.pyd
-*.so
-
-# Distribution / packaging
+.Python
+*.egg
+*.egg-info/
 dist/
 build/
-*.egg-info/
+eggs/
 .eggs/
-*.egg
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.so
 
-# ──────────────────────────────────────────────
-# Conda / Virtual Environments
-# ──────────────────────────────────────────────
-envs/
-.venv/
+# Virtual environments
 venv/
+.venv/
 env/
-.conda/
+ENV/
+.env
+.envs/
 
-# ──────────────────────────────────────────────
-# Data & Model Artifacts
-# ──────────────────────────────────────────────
-*.pth
-*.ckpt
-*.h5
-data/videos/
-inference/ir_model/
+# Environment variables (keep .env.example, never .env)
+.env
+.env.local
+.env.*.local
+!.env.example
 
-# ──────────────────────────────────────────────
-# IDE / Editor
-# ──────────────────────────────────────────────
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb~
+
+# IDEs
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
 
-# ──────────────────────────────────────────────
-# OS Files
-# ──────────────────────────────────────────────
+# OS
 .DS_Store
 Thumbs.db
-Desktop.ini
 
-# ──────────────────────────────────────────────
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+
 # Logs
-# ──────────────────────────────────────────────
 *.log
-wandb/
-runs/
-outputs/
+logs/
 
-# ──────────────────────────────────────────────
-# Jupyter
-# ──────────────────────────────────────────────
-.ipynb_checkpoints/
-*.ipynb
+# Binaries & large model files
+*.pt
+*.pth
+*.bin
+*.onnx
+*.h5
 
-# ──────────────────────────────────────────────
-# Misc
-# ──────────────────────────────────────────────
-*.tmp
-*.bak
-.env
+# Media & archives
+*.mp4
+*.avi
+*.mov
+*.zip
+*.tar.gz
+*.rar
+
+# Scratch & temp
+scratch/
+tmp/
+temp/
+AGENTS.md
+
+# Docker
+*.env.docker
+
+# AWS
+.aws/
+*.pem
